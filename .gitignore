@@ -1,0 +1,7 @@
+/config.php
+/storage/receipts/*
+!/storage/receipts/.gitkeep
+/storage/imports/
+error_log
+*.log
+.DS_Store

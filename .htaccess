@@ -1,0 +1,22 @@
+# Cypy Martins Workspace — Apache rules for a cPanel sub-folder install (e.g. public_html/cypy).
+Options -Indexes
+DirectoryIndex index.php
+
+# Never serve configuration, source data, docs or VCS files.
+<FilesMatch "(?i)(^config(\.example)?\.php$|\.(sql|csv|ini|bak|log|md|zip|lock|json|sh)$|^\.)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Code, storage and database folders are never reachable directly.
+  RewriteRule ^(app|pages|storage|database|docs)(/|$) - [F,L]
+</IfModule>

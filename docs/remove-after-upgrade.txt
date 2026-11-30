@@ -1,0 +1,30 @@
+Files from the old version (v1/v2) that are no longer used by 3.0.0.
+After the new version is live and working, delete these from public_html/cypy in cPanel File Manager.
+Do NOT delete: config.php, storage/receipts/ (your uploaded receipts), or anything listed in this repository.
+
+public/                      (whole folder)
+zx/                          (whole folder)
+setup.php                    (old one at the root; the new setup lives in pages/setup.php)
+dailyexpenses.php
+README_CYPY_SETUP.md, START_HERE.md, QA_NOTES.md
+storage/imports/             (old Excel import file)
+
+app/: actions.php is replaced; these old ones can go:
+  core.php, layout_top.php, layout_bottom.php, pool_shared.php, pool_actions.php, pool_reporting.php,
+  pool_report_pdf.php, pool_report_pdf_canvas.php, funding_engine.php, report_data.php, report_csv.php,
+  report_pdf.php, pdf_writer.php, export.php, receipt.php, daily_data.php, daily_pdf.php, trip_sync.php,
+  trip_pdf.php, trip_pdf_canvas.php, requisition_access.php, requisition_money.php, requisition_pdf.php,
+  requisition_pdf_canvas.php, foreman_report_save.php, foreman_report_pdf.php, foreman_report_pdf_canvas.php,
+  site_agent_save.php, create_site_agent.php, store_copy_pdf.php
+
+pages/: everything not in this repository, for example
+  cashbook.php, daily_expenses.php, daily_logs.php, dashboard.php is replaced, foreman_reports.php,
+  funding.php, import.php, inventory.php, my_contributions.php, partner_portal.php, partners.php,
+  payroll.php, pool_account.php, pool_expenses.php, pool_funding.php, pool_reports.php,
+  pool_requisitions.php, pool_requisitions_v2.php, site_agent_requisitions.php, store_receipts.php, trips.php
+
+assets/: site.css, requisitions-v16.*, requisitions-v17.*, pooled-account.css, pool-requisitions.js,
+  foreman-reports.css, foreman-reports.js (the new app uses app.css and app.js only)
+
+The old pages are not reachable through the new index.php, so leaving them for a while is safe.
+The database tables they used (funding, cypy_fund_sources, partner_advances, trips, payroll …) stay in place for reference.

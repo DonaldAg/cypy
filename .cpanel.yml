@@ -1,0 +1,9 @@
+# cPanel "Git Version Control" deployment: copies the repository into public_html/cypy.
+# rsync -rlt only adds and updates files. It never deletes server files, and it never
+# touches config.php or uploaded receipts.
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/nexstlrg/public_html/cypy/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/rsync -rlt --exclude='.git' --exclude='.cpanel.yml' --exclude='config.php' --exclude='storage/receipts/*' --exclude='error_log' ./ $DEPLOYPATH
