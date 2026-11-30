@@ -241,17 +241,16 @@ function report_partner(array $p): array
     }
     unset($r);
     array_unshift($rows, ['injected_on' => $p['from'], 'reference_no' => '', 'kind' => 'Opening', 'details' => 'Capital injected before this period', 'amount' => null, 'cumulative' => $opening, '_strong' => true]);
-    $capital = partner_capital($p['to']);
-    $share = 0.0;
-    foreach ($capital as $c) { if ((int)$c['id'] === $pid) { $share = $c['share']; } }
+    $share = 0.0; $spent = 0.0; $bal = 0.0;
+    foreach (partner_position($p['to']) as $c) { if ((int)$c['id'] === $pid) { $share = $c['share']; $spent = $c['spent']; $bal = $c['balance']; } }
     return [
         'title' => 'Capital statement — ' . $name,
         'subtitle' => period_label($p['from'], $p['to']),
-        'kpis' => [['Opening capital', money($opening)], ['Injected this period', money($sum)], ['Closing capital', money($run)], ['Share of pool capital', number_format($share, 1) . '%']],
+        'kpis' => [['Opening capital', money($opening)], ['Injected this period', money($sum)], ['Capital put in to date', money($run)], ['Spent from it to date', money($spent)], ['Balance in the pool', money($bal)]],
         'columns' => [['injected_on', 'Date', 'date', 11], ['reference_no', 'Reference', 'text', 17], ['kind', 'Type', 'text', 13], ['details', 'Details', 'text', 33], ['amount', 'Injected', 'in', 13], ['cumulative', 'Capital to date', 'money', 13]],
         'rows' => $rows,
         'total' => ['injected_on' => null, 'reference_no' => '', 'kind' => '', 'details' => 'Total injected this period', 'amount' => $sum, 'cumulative' => $run],
-        'notes' => ['Capital is the money this partner has put into the pooled account. Expenses are paid from the pool as a whole and are not charged to individual partners.'],
+        'notes' => ['Capital is the money this partner has put into the pooled account. Expenses are paid from the pool as a whole; each partner\'s spent figure is their share (' . number_format($share, 1) . '%) of all spending to ' . fdate($p['to'], 'j M Y') . ', in proportion to capital.'],
         'landscape' => true,
         'partner_id' => $pid,
     ];
@@ -259,17 +258,17 @@ function report_partner(array $p): array
 
 function report_capital(array $p): array
 {
-    $rows = partner_capital($p['to']);
+    $rows = partner_position($p['to']);
     $total = array_sum(array_column($rows, 'injected'));
     $pool = pool_totals($p['to']);
     return [
         'title' => 'Partner capital summary',
         'subtitle' => 'As at ' . fdate($p['to'], 'j F Y'),
         'kpis' => [['Total capital injected', money($total)], ['Total spent', money($pool['spent'])], ['Pool balance', money($pool['balance'])]],
-        'columns' => [['name', 'Partner', 'text', 34], ['entries', 'Injections', 'int', 14], ['last_on', 'Last injection', 'date', 18], ['injected', 'Capital injected', 'money', 20], ['share', 'Share', 'pct', 14]],
+        'columns' => [['name', 'Partner', 'text', 22], ['entries', 'Injections', 'int', 10], ['last_on', 'Last injection', 'date', 14], ['injected', 'Put in', 'money', 15], ['spent', 'Spent', 'money', 15], ['balance', 'Balance', 'money', 15], ['share', 'Share', 'pct', 9]],
         'rows' => $rows,
-        'total' => ['name' => 'Total', 'entries' => array_sum(array_column($rows, 'entries')), 'last_on' => null, 'injected' => $total, 'share' => $total > 0 ? 100 : 0],
-        'notes' => [],
+        'total' => ['name' => 'Total', 'entries' => array_sum(array_column($rows, 'entries')), 'last_on' => null, 'injected' => $total, 'spent' => array_sum(array_column($rows, 'spent')), 'balance' => array_sum(array_column($rows, 'balance')), 'share' => $total > 0 ? 100 : 0],
+        'notes' => ['Spending comes from the pool as a whole and is shared between partners in proportion to the capital each has put in.'],
         'landscape' => false,
         'chart' => ['label' => 'name', 'value' => 'injected'],
     ];

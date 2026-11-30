@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $t = pool_totals();
-$cap = partner_capital();
+$pos = partner_position();
 $monthStart = date('Y-m-01');
 $monthSpent = (float)scalar("SELECT COALESCE(SUM(amount),0) FROM expenses WHERE status='posted' AND spent_on >= ?", [$monthStart]);
 $monthIn = (float)scalar("SELECT COALESCE(SUM(amount),0) FROM cypy_pool_injections WHERE status='posted' AND source_type IN ('deposit','direct_expense') AND injected_on >= ?", [$monthStart]);
@@ -62,17 +62,9 @@ layout_start('Overview', 'dashboard', $actions);
   </div>
   <div class="level-scale"><span><?= e(number_format($level, 1)) ?>% of capital still available</span><span><?= e(number_format(100 - $level, 1)) ?>% spent</span></div>
 
-  <h3 class="label spaced">Capital by partner</h3>
-  <div class="capital-bar">
-    <?php foreach ($cap as $i => $c): if ($c['share'] <= 0) { continue; } ?>
-      <span class="seg s<?= $i % 4 ?>" style="width: <?= number_format($c['share'], 2, '.', '') ?>%" title="<?= e($c['name'] . ': ' . money($c['injected'])) ?>"></span>
-    <?php endforeach; ?>
-  </div>
-  <ul class="capital-legend">
-    <?php foreach ($cap as $i => $c): ?>
-      <li><i class="seg s<?= $i % 4 ?>"></i><strong><?= e($c['name']) ?></strong><span><?= e(money($c['injected'])) ?></span><span class="muted"><?= e(number_format($c['share'], 1)) ?>%</span></li>
-    <?php endforeach; ?>
-  </ul>
+  <h3 class="label spaced">Each partner's position</h3>
+  <?= position_cards($pos, my_partner_id()) ?>
+  <p class="muted small pos-note">Spending is shared between partners in proportion to the capital each has put in.</p>
 </section>
 
 <div class="cols">

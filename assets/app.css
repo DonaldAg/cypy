@@ -482,3 +482,28 @@ body.plain { display: grid; place-items: center; min-height: 100vh; padding: 20p
   .main { padding: 0; max-width: none; }
   .grid th { position: static; }
 }
+
+/* ------------------------------------------------------- partner positions */
+.position-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 10px; }
+.position-card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-width: 0; }
+.position-card.mine { border-color: var(--amber); box-shadow: inset 4px 0 0 var(--amber); }
+.pool-hero .position-card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); color: #fff; }
+.pool-hero .position-card.mine { border-color: var(--amber); }
+.pc-name { font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.pc-name em { font-style: normal; font-size: .72rem; padding: 1px 8px; border-radius: 99px; background: var(--amber); color: #20180A; }
+.pc-label { font-size: .8rem; color: var(--muted); }
+.pool-hero .pc-label, .pool-hero .position-card small { color: rgba(255,255,255,.72); }
+.pc-balance { font-size: 1.7rem; font-stretch: 88%; color: var(--ink); line-height: 1.15; overflow-wrap: anywhere; }
+.pool-hero .pc-balance { color: #fff; }
+.pc-balance.neg { color: var(--out); }
+.pc-track { display: block; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; margin: 6px 0 4px; }
+.pool-hero .pc-track { background: rgba(255,255,255,.18); }
+.pc-track i { display: block; height: 100%; background: var(--primary); border-radius: 4px; }
+.pool-hero .pc-track i { background: var(--amber); }
+.position-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 2px; }
+.position-card dt { font-size: .78rem; color: var(--muted); }
+.pool-hero .position-card dt { color: rgba(255,255,255,.72); }
+.position-card dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.position-card small { color: var(--muted); }
+.pos-note { margin: 10px 0 0; }
+.pool-hero .pos-note { color: rgba(255,255,255,.72); }

@@ -221,6 +221,27 @@ function report_table(array $r): string
 }
 
 /** Simple horizontal bars for summaries. */
+/** One card per partner: capital put in, the share of spending counted against it, and the balance left. */
+function position_cards(array $pos, ?int $mine = null): string
+{
+    if ($mine) { usort($pos, static fn($a, $b) => ((int)$b['id'] === $mine) <=> ((int)$a['id'] === $mine)); }
+    $out = '<div class="position-cards">';
+    foreach ($pos as $i => $c) {
+        $isMine = $mine && (int)$c['id'] === $mine;
+        $left = max(0, min(100, 100 - $c['used_pct']));
+        $out .= '<a class="position-card' . ($isMine ? ' mine' : '') . '" href="' . e(url('statement', ['partner' => $c['id']])) . '">'
+            . '<span class="pc-name">' . e($c['name']) . ($isMine ? ' <em>you</em>' : '') . '</span>'
+            . '<span class="pc-label">Balance in the pool</span>'
+            . '<strong class="pc-balance' . ($c['balance'] < 0 ? ' neg' : '') . '">' . e(money($c['balance'])) . '</strong>'
+            . '<span class="pc-track" role="img" aria-label="' . e(number_format($left, 0)) . ' percent of this capital is unspent"><i style="width:' . number_format($left, 2, '.', '') . '%"></i></span>'
+            . '<dl><div><dt>Put in</dt><dd>' . e(money($c['injected'])) . '</dd></div>'
+            . '<div><dt>Spent</dt><dd>' . e(money($c['spent'])) . '</dd></div></dl>'
+            . '<small>' . e(number_format($c['share'], 1)) . '% of the capital · ' . (int)$c['entries'] . ' injection' . ((int)$c['entries'] === 1 ? '' : 's') . '</small>'
+            . '</a>';
+    }
+    return $out . '</div>';
+}
+
 function bar_list(array $items, int $limit = 10): string
 {
     if (!$items) { return ''; }

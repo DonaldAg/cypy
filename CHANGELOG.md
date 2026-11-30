@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0 — 1 December 2026
+
+- **Partner positions.** Every partner now sees what they have put in, how much of it has been spent, and what is left of it in the pool. The administrator sees every partner. Shown on the Overview, the Injections page, the partner capital statement and the partner capital summary (CSV and PDF too).
+- **How "spent" is worked out.** Spending comes from the pool as a whole, so it is shared between partners in proportion to the capital each has put in. Cents are allocated so the partners' figures always add up exactly to the pool totals.
+
 ## 3.0.0 — 30 November 2026 (initial release on GitHub)
 
 A rebuild of the Cypy Martins workspace around one pooled project account.

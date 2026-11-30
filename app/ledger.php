@@ -49,6 +49,38 @@ function partner_capital(?string $upTo = null): array
     return $rows;
 }
 
+/**
+ * Each partner's position in the pool: capital put in, their share of what has been spent, and what is left.
+ *
+ * Spending comes from the pool as a whole, so it is shared in proportion to capital: a partner who put in 60% of the
+ * money has 60% of the spending counted against them. The shares are rounded to cents with the leftover cents given to
+ * the largest holders, so the partners' figures always add up exactly to the pool totals.
+ */
+function partner_position(?string $upTo = null): array
+{
+    $rows = partner_capital($upTo);
+    $t = pool_totals($upTo);
+    $cents = (int)round($t['spent'] * 100);
+    $in = array_sum(array_column($rows, 'injected'));
+    $alloc = []; $left = $cents;
+    foreach ($rows as $i => $r) {
+        $exact = $in > 0 ? $cents * $r['injected'] / $in : 0.0;
+        $alloc[$i] = (int)floor($exact + 1e-9);
+        $frac[$i] = $exact - $alloc[$i];
+        $left -= $alloc[$i];
+    }
+    if ($in > 0 && $left > 0) {
+        arsort($frac);
+        foreach (array_keys($frac) as $i) { if ($left-- <= 0) { break; } $alloc[$i]++; }
+    }
+    foreach ($rows as $i => &$r) {
+        $r['spent'] = ($alloc[$i] ?? 0) / 100;
+        $r['balance'] = round($r['injected'] - $r['spent'], 2);
+        $r['used_pct'] = $r['injected'] > 0 ? $r['spent'] / $r['injected'] * 100 : 0.0;
+    }
+    return $rows;
+}
+
 function overdraft_blocked(): bool { return setting('block_overdraft', '1') === '1'; }
 
 /** Serialise money movements so two approvals cannot both spend the last shilling. */

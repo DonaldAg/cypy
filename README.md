@@ -9,7 +9,7 @@ It runs at `nexsms.africa/cypy` on cPanel. Plain PHP 8.1+ and MySQL/MariaDB, wit
 Pool balance  =  partner injections (verified)  −  expenses (not void)
 ```
 
-- **Partners own capital, not expenses.** Each partner's statement lists the money they put in. Expenses come out of the one pool.
+- **Partners own capital, not expenses.** Each partner's statement lists the money they put in, plus their share of what has been spent and what is left. Expenses come out of the one pool and are shared between partners in proportion to capital (a partner with 60% of the capital has 60% of the spending counted against them).
 - **Injection:** money a partner puts into the project. The administrator records it. A partner can also submit one, which shows as *to verify* and counts only after the administrator confirms it.
 - **Partner paid a supplier directly:** record the expense and, under *Who paid*, choose that partner. The expense and an equal injection for that partner are saved together, so the pool balance doesn't change. Use this to catch up the roughly KSh 200,000 of spending that was never recorded.
 - **Requisition:** the site agent asks. A partner or the administrator adjusts quantities and prices, then clicks *Approve and pay*. Each approved line becomes an expense from the pool. Sending it to the store gives the storeman a price-free copy. Receiving goods never creates a second expense.

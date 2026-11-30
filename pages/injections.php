@@ -19,7 +19,6 @@ $rows = all("SELECT i.*, p.name partner, u.display_name created_name, v.display_
              FROM cypy_pool_injections i JOIN partners p ON p.id = i.partner_id LEFT JOIN users u ON u.id = i.created_by
              LEFT JOIN users v ON v.id = i.verified_by LEFT JOIN users x ON x.id = i.voided_by
              WHERE $w ORDER BY (i.status = 'pending') DESC, i.injected_on DESC, i.id DESC LIMIT $per OFFSET " . (($pageNo - 1) * $per), $args);
-$cap = partner_capital();
 $kinds = ['deposit' => 'Deposit', 'direct_expense' => 'Paid a supplier', 'historical' => 'Brought forward', 'opening' => 'Opening balance'];
 $showForm = isset($_GET['new']) || old('amount', '') !== '';
 $canRecord = can('injection.record');
@@ -46,15 +45,8 @@ layout_start('Injections', 'injections', $actions);
   </form>
 </section>
 
-<div class="capital-cards">
-  <?php foreach ($cap as $i => $c): if ($own && (int)$c['id'] !== $own) { continue; } ?>
-    <a class="cap-card" href="<?= e(url('statement', ['partner' => $c['id']])) ?>">
-      <i class="seg s<?= $i % 4 ?>"></i><span><?= e($c['name']) ?></span>
-      <strong><?= e(money($c['injected'])) ?></strong>
-      <small><?= e(number_format($c['share'], 1)) ?>% of capital · <?= (int)$c['entries'] ?> entries</small>
-    </a>
-  <?php endforeach; ?>
-</div>
+<?php $posRows = partner_position(); if ($own) { $posRows = array_values(array_filter($posRows, static fn($c) => (int)$c['id'] === $own)); } ?>
+<?= position_cards($posRows, $own) ?>
 
 <form class="filters" method="get">
   <input type="hidden" name="page" value="injections">
