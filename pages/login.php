@@ -15,7 +15,7 @@ unset($_SESSION['_login_email']);
 <meta name="theme-color" content="#173A33">
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in — Cypy Martins</title>
-<link rel="stylesheet" href="assets/app.css?v=<?= e(APP_VERSION) ?>">
+<link rel="stylesheet" href="assets/app.css?v=<?= e(asset_v('app.css')) ?>">
 </head>
 <body class="auth">
 <main class="auth-wrap">

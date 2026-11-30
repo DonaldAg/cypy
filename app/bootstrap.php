@@ -6,6 +6,9 @@
 declare(strict_types=1);
 
 const APP_VERSION = '3.0.0';
+
+/** Cache-busting stamp for a file under assets/: changes whenever the file changes, so browsers never keep a stale stylesheet. */
+function asset_v(string $file): string { return (string)(@filemtime(__DIR__ . '/../assets/' . $file) ?: APP_VERSION); }
 define('APP_ROOT', dirname(__DIR__));
 
 $configFile = APP_ROOT . '/config.php';

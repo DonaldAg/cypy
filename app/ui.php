@@ -79,8 +79,8 @@ function layout_start(string $title, string $page, string $actions = '', ?string
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> — Cypy Martins</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173A33'/%3E%3Cpath d='M7 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2' stroke='%23E3A21A' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/app.css?v=<?= e(APP_VERSION) ?>">
-<script defer src="assets/app.js?v=<?= e(APP_VERSION) ?>"></script>
+<link rel="stylesheet" href="assets/app.css?v=<?= e(asset_v('app.css')) ?>">
+<script defer src="assets/app.js?v=<?= e(asset_v('app.js')) ?>"></script>
 </head>
 <body data-page="<?= e($page) ?>">
 <a class="skip" href="#main">Skip to content</a>
